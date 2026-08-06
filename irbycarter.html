@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Alex Carter | Strategic Partnerships &amp; GTM</title>
+<meta name="description" content="Strategic partnerships and go-to-market leadership in fleet and connected vehicle technology. Seattle." />
+<meta name="author" content="Alex Carter" />
+<meta property="og:title" content="Alex Carter | Strategic Partnerships &amp; GTM" />
+<meta property="og:description" content="Strategic partnerships and go-to-market leadership in fleet and connected vehicle technology. Seattle." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://example.com/" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;800&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --paper:#F2F3F5;
+    --paper-2:#FFFFFF;
+    --ink:#0F1319;
+    --slate:#5C6672;
+    --mute:#8A94A0;
+    --line:#E0E3E8;
+    --signal:#C9820B;
+    --signal-soft:rgba(201,130,11,.12);
+
+    --display:'Archivo',system-ui,sans-serif;
+    --body:'Source Serif 4',Georgia,serif;
+    --mono:'JetBrains Mono',ui-monospace,monospace;
+
+    --wrap:1120px;
+    --gut:clamp(20px,5vw,64px);
+  }
+
+  *,*::before,*::after{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:var(--body);font-size:17px;line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+  ::selection{background:var(--signal-soft);}
+  :focus-visible{outline:2px solid var(--signal);outline-offset:3px;border-radius:2px;}
+
+  /* ---------- ambient telemetry field ---------- */
+  #field{
+    position:fixed;inset:0;width:100%;height:100%;
+    z-index:0;pointer-events:none;
+  }
+  .veil{
+    position:fixed;inset:0;z-index:1;pointer-events:none;
+    background:radial-gradient(120% 80% at 50% 0%,rgba(242,243,245,0) 40%,rgba(242,243,245,.85) 100%);
+  }
+
+  /* ---------- shell ---------- */
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut);}
+  main{position:relative;z-index:2;}
+
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:10;
+    transition:background .3s ease,border-color .3s ease,backdrop-filter .3s ease;
+    border-bottom:1px solid transparent;
+  }
+  header.stuck{
+    background:rgba(242,243,245,.82);
+    backdrop-filter:saturate(1.4) blur(10px);
+    border-bottom-color:var(--line);
+  }
+  .bar{
+    display:flex;align-items:center;justify-content:space-between;
+    height:64px;
+  }
+  .mark{
+    font-family:var(--display);font-weight:800;letter-spacing:-.03em;
+    font-size:18px;text-decoration:none;
+  }
+  .mark span{color:var(--signal);}
+  nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;}
+  nav a{
+    font-family:var(--mono);font-size:12.5px;letter-spacing:.02em;
+    color:var(--slate);text-decoration:none;padding:4px 0;
+    border-bottom:1px solid transparent;transition:color .2s,border-color .2s;
+  }
+  nav a:hover{color:var(--ink);border-bottom-color:var(--signal);}
+  @media (max-width:760px){ nav{display:none;} }
+
+  /* ---------- hero ---------- */
+  .hero{
+    min-height:100svh;display:flex;flex-direction:column;justify-content:center;
+    padding:120px 0 80px;
+  }
+  .eyebrow{
+    font-family:var(--mono);font-size:12px;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--mute);margin:0 0 22px;
+  }
+  .eyebrow b{color:var(--signal);font-weight:500;}
+  h1{
+    font-family:var(--display);font-weight:800;
+    font-size:clamp(3rem,10.5vw,7.4rem);
+    line-height:.92;letter-spacing:-.045em;margin:0;
+  }
+  .lede{
+    font-size:clamp(1.05rem,2.2vw,1.4rem);color:var(--slate);
+    max-width:33ch;margin:28px 0 0;line-height:1.5;
+  }
+  .creed{
+    margin:32px 0 0;padding-left:18px;
+    border-left:1px solid var(--signal);
+    font-size:clamp(1rem,1.9vw,1.28rem);
+    line-height:1.45;color:var(--slate);max-width:44ch;
+  }
+  .creed span{display:block;}
+  .creed span + span{margin-top:6px;}
+  @media (max-width:760px){
+    .creed{padding-left:14px;max-width:none;}
+  }
+  .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:40px;}
+  .links a{
+    font-family:var(--mono);font-size:12.5px;text-decoration:none;
+    color:var(--slate);border:1px solid var(--line);background:rgba(255,255,255,.6);
+    padding:9px 15px;border-radius:999px;
+    transition:border-color .2s,color .2s,background .2s;
+  }
+  .links a:hover{color:var(--ink);border-color:var(--ink);background:var(--paper-2);}
+
+  .readout{
+    font-family:var(--mono);font-size:11px;color:var(--mute);
+    letter-spacing:.06em;margin-top:auto;padding-top:56px;
+    display:flex;gap:20px;flex-wrap:wrap;
+  }
+  .readout i{font-style:normal;color:var(--signal);}
+
+  /* ---------- sections ---------- */
+  section{padding:96px 0;border-top:1px solid var(--line);}
+  .sec-head{
+    display:grid;grid-template-columns:150px 1fr;gap:24px;margin-bottom:44px;
+  }
+  .sec-label{
+    font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--mute);padding-top:9px;
+  }
+  h2{
+    font-family:var(--display);font-weight:600;letter-spacing:-.03em;
+    font-size:clamp(1.7rem,4vw,2.5rem);line-height:1.1;margin:0;max-width:20ch;
+  }
+  .row{display:grid;grid-template-columns:150px 1fr;gap:24px;}
+  .prose{max-width:62ch;}
+  .prose p{margin:0 0 18px;}
+  .prose p:last-child{margin-bottom:0;}
+  @media (max-width:760px){
+    .sec-head,.row{grid-template-columns:1fr;gap:10px;}
+    .sec-label{padding-top:0;}
+    section{padding:72px 0;}
+  }
+
+  /* ---------- experience ---------- */
+  .job{
+    display:grid;grid-template-columns:150px 1fr;gap:24px;
+    padding:26px 0;border-top:1px solid var(--line);
+  }
+  .job:first-of-type{border-top:none;}
+  .job-when{font-family:var(--mono);font-size:12px;color:var(--mute);padding-top:5px;letter-spacing:.02em;}
+  .job-role{
+    font-family:var(--display);font-weight:600;font-size:1.12rem;
+    letter-spacing:-.015em;margin:0 0 2px;
+  }
+  .job-co{font-family:var(--mono);font-size:12px;color:var(--signal);letter-spacing:.04em;margin:0 0 10px;}
+  .job p{margin:0;color:var(--slate);max-width:60ch;font-size:16px;}
+  .job div > p + p{margin-top:12px;}
+  @media (max-width:760px){ .job{grid-template-columns:1fr;gap:6px;} }
+
+  /* ---------- lab ---------- */
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);}
+  .card{
+    background:var(--paper-2);padding:26px;
+    display:flex;flex-direction:column;gap:10px;
+    transition:background .25s ease;
+  }
+  .card:hover{background:#fff;}
+  .card h3{font-family:var(--display);font-weight:600;font-size:1.05rem;margin:0;letter-spacing:-.015em;}
+  .card p{margin:0;color:var(--slate);font-size:15.5px;}
+  .stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:12px;}
+  .stack span{
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;
+    color:var(--mute);border:1px solid var(--line);padding:3px 8px;border-radius:3px;
+  }
+  @media (max-width:760px){ .grid{grid-template-columns:1fr;} }
+
+  /* ---------- footer ---------- */
+  footer{
+    border-top:1px solid var(--line);padding:40px 0 56px;
+    font-family:var(--mono);font-size:12px;color:var(--mute);
+    display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  }
+  footer a{text-decoration:none;color:var(--slate);}
+  footer a:hover{color:var(--signal);}
+
+  /* ---------- reveal ---------- */
+  .rise{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease;}
+  .rise.in{opacity:1;transform:none;}
+
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    .rise{opacity:1;transform:none;transition:none;}
+  }
+</style>
+</head>
+
+<body>
+<canvas id="field" aria-hidden="true"></canvas>
+<div class="veil" aria-hidden="true"></div>
+
+<header id="hdr">
+  <div class="wrap bar">
+    <a class="mark" href="#top">AC<span>.</span></a>
+    <nav>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#work">Experience</a></li>
+        <li><a href="#workshop">Workshop</a></li>
+        <li><a href="#education">Education</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+
+    <!-- HERO -->
+    <section class="hero" style="border-top:none;">
+      <p class="eyebrow rise">Strategic Partnerships <b>·</b> GTM Leader</p>
+      <h1 class="rise">Alex Carter</h1>
+      <p class="creed rise">
+        <span>Work hard to get good at something.</span>
+        <span>Make small investments in relationships every day.</span>
+        <span>Turn yourself into a mental and physical monster.</span>
+      </p>
+      <div class="links rise">
+        <a href="https://linkedin.com/in/irbycarter">LinkedIn →</a>
+        <a href="https://github.com/irbycarter">GitHub →</a>
+        <a href="mailto:airbycarter@gmail.com">Email →</a>
+      </div>
+      <div class="readout rise" aria-hidden="true">
+        <span>SEATTLE, WA · 47.61°N 122.33°W</span>
+        <span>NODES <i id="n-nodes">—</i></span>
+        <span>LINKS <i id="n-links">—</i></span>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="sec-head rise">
+        <div class="sec-label">About</div>
+        <h2>A decade spent making two parties want the same deal.</h2>
+      </div>
+      <div class="row rise">
+        <div></div>
+        <div class="prose">
+          <p>I run strategic partnerships and GTM at Platform Science, where the product is fleet telematics and the actual problem is getting hardware makers, software vendors, and fleets to agree on how value moves between them. The marketplace I own has roughly doubled in ARR over the last three years.</p>
+          <p>Before that: Qualcomm, Gimbal, Bronto, and two years at TCS running technical delivery for engineering teams — an AWS forecasting platform and an Oracle CPQ configurator. That stretch is why partner integration conversations don't stay abstract for long.</p>
+          <p>Lately I've been writing more code than the job strictly requires. Agents that prep my meetings, dashboards that answer questions faster than a ticket to analytics would. This site is one of them.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="work">
+      <div class="sec-head rise">
+        <div class="sec-label">Experience</div>
+        <h2>Where the work happened.</h2>
+      </div>
+
+      <div class="job rise">
+        <div class="job-when">2022 — Present</div>
+        <div>
+          <p class="job-role">Director, Strategic Partnerships &amp; GTM</p>
+          <p class="job-co">PLATFORM SCIENCE · SAN DIEGO / SEATTLE</p>
+          <p>Grew the partner marketplace from $7.37M to $13.84M in ARR and 120K to 280K partner app units over 34 months, outpacing the company's overall fleet growth rate.</p>
+          <p>Led a $2.5M capital allocation recommendation through buy vs. build vs. partner diligence — customer feedback, competitive intelligence, and NPV modeling — prioritizing camera partner integrations over internal builds. The program now generates $480K in annualized revenue across 14 customers.</p>
+          <p>Ran the partnerships and marketplace workstream for the acquisition of Trimble's transportation telematics business unit: combined portfolio evaluation, GTM integration paths, and partner transition across branding, legal, and commercial frameworks.</p>
+        </div>
+      </div>
+
+      <div class="job rise">
+        <div class="job-when">2020 — 2022</div>
+        <div>
+          <p class="job-role">Sr. Technical Program Manager</p>
+          <p class="job-co">TATA CONSULTANCY SERVICES · SEATTLE</p>
+          <p>Directed a 16-person cross-functional engineering team building an AWS demand forecasting platform on Amazon Forecast and AutoML — reconciling SKU and demand data across two legacy ERPs and replacing static inventory logic with dynamic multi-echelon replenishment. Pilot forecast a 16% improvement in purchasing accuracy and roughly $12M in working capital efficiency at full scale.</p>
+          <p>Led delivery of a multi-brand 3D product configurator on Oracle CPQ, OCM, and OIC. Ran daily scrums across database, UI, and integration teams and served as primary liaison to Brunswick's CMO. Shipped result: 108% increase in on-site engagement time and 13% increase in mobile transaction revenue.</p>
+        </div>
+      </div>
+
+      <div class="job rise">
+        <div class="job-when">2017 — 2018</div>
+        <div>
+          <p class="job-role">Sr. Account Executive</p>
+          <p class="job-co">BRONTO, AN ORACLE COMPANY · LOS ANGELES</p>
+          <p>Full-cycle sales for a marketing automation platform, architecting event-triggered cart-recovery and lifecycle workflows through ESP and API integrations across commerce stacks. Closed $810K in bookings across 11 mid-market accounts, driving 21% average CLV growth.</p>
+        </div>
+      </div>
+
+      <div class="job rise">
+        <div class="job-when">2015 — 2017</div>
+        <div>
+          <p class="job-role">Business Development</p>
+          <p class="job-co">GIMBAL, A QUALCOMM VENTURE · NEW YORK</p>
+          <p>Closed $470K in bookings over 24 months for Gimbal's mobile location SDK across retail, live event, and ad-media verticals — turning passive location tracking into revenue channels for enterprise and publisher partners.</p>
+        </div>
+      </div>
+
+      <div class="job rise">
+        <div class="job-when">2014 — 2015</div>
+        <div>
+          <p class="job-role">Global Market Development</p>
+          <p class="job-co">QUALCOMM · SAN DIEGO</p>
+          <p>Evaluated emerging use cases for Snapdragon silicon and connected-experience platforms across logistics, connectivity, and consumer markets, assessing technical fit and partnership viability to inform GTM.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORKSHOP -->
+    <section id="workshop">
+      <div class="sec-head rise">
+        <div class="sec-label">Workshop</div>
+        <h2>Things I built to answer my own questions.</h2>
+      </div>
+      <div class="grid rise">
+
+        <article class="card">
+          <h3>Meeting Prep Agent</h3>
+          <p>Pulls the account history, recent news, and open threads into a one-page brief before a partner call. Built on the Anthropic API with tool use.</p>
+          <div class="stack"><span>PYTHON</span><span>CLAUDE API</span><span>TOOL USE</span></div>
+        </article>
+
+        <article class="card">
+          <h3>BD Content Drafter</h3>
+          <p>Turns a rough partnership thesis into a first-draft one-pager in house voice. Structured prompts, not a chat window.</p>
+          <div class="stack"><span>TYPESCRIPT</span><span>CLAUDE API</span></div>
+        </article>
+
+        <article class="card">
+          <h3>Hoops Dashboard</h3>
+          <p>Basketball analytics you can actually query. Started as a way to learn the data stack end to end; kept going because the numbers were interesting.</p>
+          <div class="stack"><span>PYTHON</span><span>PANDAS</span><span>GITHUB ACTIONS</span></div>
+        </article>
+
+        <article class="card">
+          <h3>This Site</h3>
+          <p>One HTML file. The field behind this text is a canvas simulation — nodes drift, and draw a link when they come within range of each other.</p>
+          <div class="stack"><span>HTML</span><span>CANVAS</span><span>NO FRAMEWORK</span></div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education">
+      <div class="sec-head rise">
+        <div class="sec-label">Education</div>
+        <h2>Foster School of Business.</h2>
+      </div>
+      <div class="job rise">
+        <div class="job-when">2020</div>
+        <div>
+          <p class="job-role">Master of Business Administration</p>
+          <p class="job-co">UNIVERSITY OF WASHINGTON · SEATTLE</p>
+        </div>
+      </div>
+      <div class="job rise">
+        <div class="job-when">2012</div>
+        <div>
+          <p class="job-role">Bachelor of Arts</p>
+          <p class="job-co">PURDUE UNIVERSITY · WEST LAFAYETTE, IN</p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="wrap">
+    <footer>
+      <span>Seattle, Washington</span>
+      <span><a href="mailto:airbycarter@gmail.com">airbycarter@gmail.com</a></span>
+    </footer>
+  </div>
+</main>
+
+<script>
+/* ---------------------------------------------------------
+   Telemetry field — drifting nodes that link when in range.
+   The idea your friend's site uses (constellation particles),
+   pointed at your subject: devices forming an ad-hoc network.
+   --------------------------------------------------------- */
+(function () {
+  const canvas = document.getElementById('field');
+  const ctx = canvas.getContext('2d');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const CFG = {
+    density: 12000,   // one node per N px² — higher = fewer nodes
+    maxNodes: 130,
+    linkDist: 148,    // px before two nodes draw a link
+    speed: 0.16,      // base drift
+    cursorPull: 120   // radius the cursor influences
+  };
+
+  let w, h, dpr, nodes = [], links = 0;
+  const mouse = { x: -9999, y: -9999 };
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = canvas.clientWidth;
+    h = canvas.clientHeight;
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    seed();
+  }
+
+  function seed() {
+    const count = Math.min(CFG.maxNodes, Math.round((w * h) / CFG.density));
+    nodes = Array.from({ length: count }, () => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      vx: (Math.random() - 0.5) * CFG.speed,
+      vy: (Math.random() - 0.5) * CFG.speed,
+      r: Math.random() * 1.6 + 0.9,
+      hot: Math.random() < 0.14        // a few carry the signal color
+    }));
+    document.getElementById('n-nodes').textContent = count;
+  }
+
+  function step() {
+    ctx.clearRect(0, 0, w, h);
+    links = 0;
+
+    for (const n of nodes) {
+      if (!reduce) {
+        n.x += n.vx;
+        n.y += n.vy;
+        if (n.x < -20) n.x = w + 20;
+        if (n.x > w + 20) n.x = -20;
+        if (n.y < -20) n.y = h + 20;
+        if (n.y > h + 20) n.y = -20;
+      }
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+      ctx.fillStyle = n.hot ? 'rgba(201,130,11,.55)' : 'rgba(92,102,114,.34)';
+      ctx.fill();
+    }
+
+    for (let i = 0; i < nodes.length; i++) {
+      const a = nodes[i];
+
+      // link to cursor
+      const mdx = a.x - mouse.x, mdy = a.y - mouse.y;
+      const md = Math.hypot(mdx, mdy);
+      if (md < CFG.cursorPull) {
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(mouse.x, mouse.y);
+        ctx.strokeStyle = 'rgba(201,130,11,' + (0.22 * (1 - md / CFG.cursorPull)).toFixed(3) + ')';
+        ctx.lineWidth = 0.8;
+        ctx.stroke();
+      }
+
+      // link to neighbors
+      for (let j = i + 1; j < nodes.length; j++) {
+        const b = nodes[j];
+        const dx = a.x - b.x, dy = a.y - b.y;
+        const d = Math.hypot(dx, dy);
+        if (d < CFG.linkDist) {
+          links++;
+          const alpha = 0.20 * (1 - d / CFG.linkDist);
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.strokeStyle = (a.hot || b.hot)
+            ? 'rgba(201,130,11,' + alpha.toFixed(3) + ')'
+            : 'rgba(92,102,114,' + alpha.toFixed(3) + ')';
+          ctx.lineWidth = 0.7;
+          ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(step);
+  }
+
+  // live link counter, throttled so it reads like a gauge, not a strobe
+  setInterval(() => {
+    const el = document.getElementById('n-links');
+    if (el) el.textContent = links;
+  }, 700);
+
+  window.addEventListener('resize', resize);
+  window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+  window.addEventListener('mouseout', () => { mouse.x = mouse.y = -9999; });
+
+  resize();
+  step();
+})();
+
+/* header background on scroll */
+const hdr = document.getElementById('hdr');
+addEventListener('scroll', () => hdr.classList.toggle('stuck', scrollY > 40), { passive: true });
+
+/* scroll reveals */
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.rise').forEach((el, i) => {
+  el.style.transitionDelay = (Math.min(i, 6) * 60) + 'ms';
+  io.observe(el);
+});
+</script>
+</body>
+</html>
