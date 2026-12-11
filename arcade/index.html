@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Play card games by Alex Carter, starting with Emerald Reign Poker Academy.">
+  <title>Arcade | IrbyCarter.com</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f2f3f5;
+      --ink: #0f1319;
+      --slate: #5c6672;
+      --line: #e0e3e8;
+      --signal: #c9820b;
+      --display: 'Archivo', system-ui, sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 1.0625rem/1.6 'Source Serif 4', Georgia, serif;
+    }
+    a:focus-visible { outline: 2px solid var(--signal); outline-offset: 4px; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding-inline: clamp(20px, 5vw, 64px); }
+    header { border-bottom: 1px solid var(--line); }
+    header .wrap { display: flex; align-items: center; min-height: 64px; }
+    .home {
+      color: var(--ink);
+      font: 800 1.125rem var(--display);
+      text-decoration: none;
+    }
+    .home span { color: var(--signal); }
+    main { padding-block: clamp(48px, 10vw, 104px); }
+    h1 { margin: 0 0 36px; font: 800 clamp(3.5rem, 10vw, 6rem)/1 var(--display); }
+    .games {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+      gap: 20px;
+    }
+    .game {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: #fff;
+    }
+    .game-art {
+      display: grid;
+      min-height: 136px;
+      place-items: center;
+      background: radial-gradient(ellipse at 50% 0%, #205641, #102d24 85%);
+      color: #e8d4a3;
+      font: 4rem/1 Georgia, serif;
+    }
+    .game-copy { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: 24px; }
+    h2 { margin: 0; font: 600 1.375rem/1.2 var(--display); }
+    p { margin: 10px 0 20px; color: var(--slate); }
+    .play {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      margin-top: auto;
+      padding: 0 15px;
+      border: 1px solid var(--ink);
+      border-radius: 999px;
+      background: var(--ink);
+      color: #fff;
+      font: 500 .875rem var(--mono);
+      text-decoration: none;
+    }
+    .play:hover { border-color: #323945; background: #323945; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="home" href="/" aria-label="IrbyCarter.com home">AC<span>.</span></a>
+    </div>
+  </header>
+  <main class="wrap">
+    <h1>Arcade</h1>
+    <div class="games">
+      <article class="game">
+        <div class="game-art" aria-hidden="true">♠</div>
+        <div class="game-copy">
+          <h2>Emerald Reign Poker Academy</h2>
+          <p>Practice Texas Hold’em solo, join friends at a private table, or play a tournament.</p>
+          <a class="play" href="/poker/">Play poker</a>
+        </div>
+      </article>
+    </div>
+  </main>
+</body>
+</html>

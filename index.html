@@ -79,14 +79,23 @@
     font-size:18px;text-decoration:none;
   }
   .mark span{color:var(--signal);}
-  nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;}
+  nav ul{display:flex;align-items:center;gap:28px;list-style:none;margin:0;padding:0;}
   nav a{
     font-family:var(--mono);font-size:12.5px;letter-spacing:.02em;
     color:var(--slate);text-decoration:none;padding:4px 0;
     border-bottom:1px solid transparent;transition:color .2s,border-color .2s;
   }
   nav a:hover{color:var(--ink);border-bottom-color:var(--signal);}
-  @media (max-width:760px){ nav{display:none;} }
+  nav .arcade-link{
+    display:inline-flex;align-items:center;min-height:44px;padding:0 15px;
+    border:1px solid var(--ink);border-radius:999px;background:var(--ink);color:var(--paper-2);
+    transition:background .2s,border-color .2s;
+  }
+  nav .arcade-link:hover{border-color:#323945;background:#323945;color:var(--paper-2);}
+  @media (max-width:760px){
+    nav ul{gap:16px;}
+    nav .desktop-nav-item{display:none;}
+  }
 
   /* ---------- hero ---------- */
   .hero{
@@ -217,12 +226,13 @@
 <header id="hdr">
   <div class="wrap bar">
     <a class="mark" href="#top">AC<span>.</span></a>
-    <nav>
+    <nav aria-label="Main navigation">
       <ul>
-        <li><a href="#about">About</a></li>
-        <li><a href="#work">Experience</a></li>
-        <li><a href="#workshop">Workshop</a></li>
-        <li><a href="#education">Education</a></li>
+        <li class="desktop-nav-item"><a href="#about">About</a></li>
+        <li class="desktop-nav-item"><a href="#work">Experience</a></li>
+        <li><a href="#workshop">Workbench</a></li>
+        <li class="desktop-nav-item"><a href="#education">Education</a></li>
+        <li><a class="arcade-link" href="/arcade/">Arcade</a></li>
       </ul>
     </nav>
   </div>
@@ -324,10 +334,10 @@
       </div>
     </section>
 
-    <!-- WORKSHOP -->
+    <!-- WORKBENCH -->
     <section id="workshop">
       <div class="sec-head rise">
-        <div class="sec-label">Workshop</div>
+        <div class="sec-label">Workbench</div>
         <h2>Learning by doing.</h2>
       </div>
       <div class="grid rise">
