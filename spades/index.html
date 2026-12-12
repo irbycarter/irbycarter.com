@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Play partnership Spades and improve your bidding and trick play with the Table Coach.">
+  <meta name="theme-color" content="#163a31">
+  <title>Emerald Reign Spades Academy</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%23183b32'/%3E%3Ctext x='32' y='47' text-anchor='middle' font-size='46' fill='%23dfba77'%3E♠%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">♠</span>
+        <div><h1>Emerald Reign <span>Spades Academy</span></h1><p>Partnership Spades</p></div>
+      </div>
+      <button class="button outline" data-action="rules">How to play</button>
+    </div>
+  </header>
+  <main class="layout">
+    <section class="panel game" aria-labelledby="table-title">
+      <div class="game-header">
+        <div><h2 id="table-title">Practice table</h2><p class="muted">You &amp; Theo vs. Maya &amp; Iris</p></div>
+        <button class="button outline settings-button" data-action="settings">Table settings</button>
+      </div>
+      <div id="table" class="table" aria-label="Spades table">
+        <div class="felt" aria-hidden="true"></div>
+        <div id="table-status" class="table-status"></div>
+        <div id="seats"></div>
+        <div id="trick" aria-label="Current trick"></div>
+        <div id="center-note" class="center-note"></div>
+      </div>
+      <div class="game-controls">
+        <div class="controls-heading">
+          <div id="prompt" aria-live="polite"></div>
+          <div id="main-action"></div>
+        </div>
+        <div id="hand" class="hand" aria-label="Your cards"></div>
+        <div id="bid-actions" class="bid-actions"></div>
+        <div id="mobile-hint" class="mobile-hint"></div>
+      </div>
+    </section>
+    <aside class="sidebar">
+      <section class="panel score-panel" aria-labelledby="score-title">
+        <div class="panel-heading"><h2 id="score-title">Scoreboard</h2><span id="goal" class="tag"></span></div>
+        <div id="scoreboard"></div>
+      </section>
+      <section class="panel coach-panel" aria-labelledby="coach-title">
+        <div class="panel-heading">
+          <h2 id="coach-title">Table Coach</h2>
+          <label class="switch"><input id="coach-toggle" type="checkbox" checked aria-label="Table Coach"><span aria-hidden="true"></span></label>
+        </div>
+        <div id="coach"></div>
+      </section>
+      <section class="panel history-panel" aria-labelledby="history-title">
+        <details open id="history-details"><summary><h2 id="history-title">Trick history</h2><span id="history-count" class="tag"></span></summary>
+        <div id="history"></div></details>
+      </section>
+    </aside>
+  </main>
+  <dialog id="rules" aria-labelledby="rules-title">
+    <header><h2 id="rules-title">How to play Spades</h2><button class="button outline" data-action="close">Close</button></header>
+    <ol class="rules">
+      <li><strong>Bid your tricks.</strong> Everyone gets 13 cards. Bid how many tricks you expect to take. Your bid and your partner’s bid form your team’s contract.</li>
+      <li><strong>Follow suit.</strong> Play a card in the led suit if you have one. If you’re out of that suit, you can discard or trump with a spade.</li>
+      <li><strong>Win the trick.</strong> The highest spade wins. If nobody plays a spade, the highest card in the led suit wins. The winner leads next. You can lead spades once they’ve been played or when you have only spades left.</li>
+      <li><strong>Make the contract.</strong> Your team earns 10 points per trick bid and 1 point per overtrick. Those overtricks are bags. Every 10 bags costs 100 points. Missing the contract costs 10 points per trick bid.</li>
+      <li><strong>Bid Nil for zero tricks.</strong> Successful Nil earns 100 points. A failed Nil costs 100 points and its tricks count as bags. Your partner’s bid scores separately from the Nil result.</li>
+      <li><strong>Win the match.</strong> Reach the target and finish the hand ahead. If both teams tie at or above the target, play another hand.</li>
+    </ol>
+  </dialog>
+  <dialog id="settings" aria-labelledby="settings-title">
+    <header><h2 id="settings-title">Table settings</h2><button class="button outline" data-action="close">Close</button></header>
+    <form id="settings-form">
+      <label>Your display name <input name="name" maxlength="16" autocomplete="off" placeholder="You"></label>
+      <label>Opponent difficulty <select name="difficulty"><option value="casual">Casual</option><option value="balanced">Balanced</option><option value="expert">Expert</option></select></label>
+      <label>Match target <select name="goal"><option value="150">150 points</option><option value="300">300 points</option><option value="500">500 points</option></select></label>
+      <p class="muted settings-note">Difficulty and target changes apply immediately.</p>
+      <div class="settings-footer"><button type="button" class="button outline" data-action="reset">Reset match</button><button class="button primary" type="submit">Save settings</button></div>
+      <p id="reset-confirmation" hidden>Start over and clear the current match? <button type="button" class="button outline" data-action="confirm-reset">Start over</button></p>
+    </form>
+  </dialog>
+</body>
+</html>

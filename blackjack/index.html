@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#283e32">
+  <meta name="description" content="Play blackjack with computer tablemates and get strategy tips from the built-in coach.">
+  <title>Emerald Reign Blackjack Academy</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%23283e32'/%3E%3Ctext x='32' y='47' text-anchor='middle' font-size='46' fill='%23efce93'%3E♠%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="page-header">
+    <div class="header-inner">
+      <div class="brand"><span class="brand-icon" aria-hidden="true">♠</span><div><h1>Emerald Reign Blackjack Academy</h1><p class="brand-subtitle">Six-deck blackjack · Play money</p></div></div>
+      <button type="button" class="button outline" data-dialog="rules">How to play</button>
+    </div>
+  </header>
+  <main class="layout">
+    <section class="game-panel" aria-labelledby="game-title">
+      <div class="panel-head">
+        <div><h2 id="game-title">Practice table</h2><p id="tablemates"></p></div>
+        <button type="button" id="settings-button" class="button outline" data-dialog="settings">Table settings</button>
+      </div>
+      <div class="felt" aria-label="Blackjack table">
+        <div class="rail" aria-hidden="true"></div>
+        <div class="wager-badge"><span aria-hidden="true">◉</span><strong id="in-play">$0</strong><span>In play</span></div>
+        <div class="felt-mark" aria-hidden="true"><span>♠</span><strong>Emerald Reign</strong><small>BLACKJACK PAYS 3 TO 2</small></div>
+        <div id="dealer"></div>
+        <div id="bots"></div>
+        <div id="player"></div>
+      </div>
+      <div class="action-area">
+        <div id="prompt" aria-live="polite"></div>
+        <div id="actions" class="actions" aria-label="Blackjack actions">
+          <button class="button primary" data-play="hit">Hit</button>
+          <button class="button outline" data-play="stand">Stand</button>
+          <button class="button outline" data-play="double">Double</button>
+          <button class="button outline" data-play="split">Split</button>
+        </div>
+        <form id="bet-form">
+          <div class="bet-row">
+            <div><label for="wager">Your wager</label><div class="chip-row" aria-label="Quick wager amounts">
+              <button type="button" class="chip" data-wager="5">$5</button>
+              <button type="button" class="chip" data-wager="10">$10</button>
+              <button type="button" class="chip" data-wager="25">$25</button>
+              <button type="button" class="chip" data-wager="50">$50</button>
+              <button type="button" class="chip" data-wager="100">$100</button>
+            </div></div>
+            <div class="inline"><input id="wager" type="number" min="5" step="1" inputmode="numeric" required aria-label="Wager amount"><button id="deal" type="submit" class="button primary">Deal first hand</button></div>
+          </div>
+        </form>
+        <button type="button" id="rebank" class="button primary" data-reset hidden>Start a new session</button>
+      </div>
+    </section>
+    <aside aria-label="Table information">
+      <section class="history-panel count-panel" aria-labelledby="count-title">
+        <div class="side-head"><h2 id="count-title">Hi-Lo count</h2><button id="count-toggle" class="toggle" type="button" aria-expanded="true" aria-controls="count-values">Hide count</button></div>
+        <p id="count-shoe" aria-live="polite"></p>
+        <div class="count-legend" aria-label="Hi-Lo card values">
+          <span><strong>+1</strong> 2–6</span><span><strong>0</strong> 7–9</span><span><strong>−1</strong> 10, J, Q, K, A</span>
+        </div>
+        <div id="count-values">
+          <div class="session-grid count-grid"><div><span>Running count</span><strong id="running-count"></strong></div><div><span>True count</span><strong id="true-count"></strong></div></div>
+          <div class="count-trend"><span id="trend" class="tag"></span><span id="decks-left"></span></div>
+          <p id="trend-explanation"></p>
+        </div>
+        <form id="count-form" hidden>
+          <label for="count-guess">Your running count</label>
+          <div class="inline"><input id="count-guess" type="number" step="1" required><button class="button outline" type="submit">Check</button></div>
+          <p id="count-feedback" role="status">Include every exposed card at the table.</p>
+        </form>
+      </section>
+      <section class="history-panel odds-panel" aria-labelledby="odds-title">
+        <div class="side-head"><h2 id="odds-title">Your hand odds</h2></div>
+        <p id="odds-summary"></p>
+        <table id="odds-table" aria-labelledby="odds-title" hidden>
+          <thead><tr><th scope="col">Play</th><th scope="col">Win</th><th scope="col">Push</th><th scope="col">Loss</th></tr></thead>
+          <tbody id="odds-rows"></tbody>
+        </table>
+        <p id="odds-note" hidden>Estimates use the exposed cards and account for the dealer’s blackjack check. Hit odds assume basic strategy for any further hits.</p>
+      </section>
+      <section class="history-panel session-panel" aria-labelledby="session-title">
+        <div class="side-head"><h2 id="session-title">Session</h2><span id="round" class="tag"></span></div>
+        <div class="session-grid"><div><span>Bankroll</span><strong id="bank"></strong></div><div><span>Net result</span><strong id="net"></strong></div></div>
+        <p id="shoe"></p>
+      </section>
+      <section class="coach-panel" aria-labelledby="coach-title">
+        <div class="side-head"><h2 id="coach-title">Table coach</h2><button id="coach-toggle" class="toggle" type="button" aria-label="Table coach" aria-pressed="true">On</button></div>
+        <div id="coach" aria-live="polite"></div>
+      </section>
+      <section class="history-panel" aria-labelledby="history-title">
+        <div class="side-head"><h2 id="history-title">Hand history</h2></div>
+        <p id="empty-history">Completed hands appear here.</p>
+        <ol id="history"></ol>
+      </section>
+    </aside>
+  </main>
+  <dialog id="rules" class="rules" aria-labelledby="rules-title">
+    <div class="rules-head"><h2 id="rules-title">How to play Blackjack</h2><form method="dialog"><button class="button outline">Close</button></form></div>
+    <div class="rules-body">
+      <ol>
+        <li>Place a wager and beat the dealer’s total without going over 21. Each seat plays against the dealer.</li>
+        <li>Number cards keep their value, face cards count as 10, and aces count as 1 or 11. A soft total counts an ace as 11.</li>
+        <li>Hit to draw and stand to keep your total. Double your wager on your first two cards to draw exactly one card.</li>
+        <li>Split a same-rank pair into two separately wagered hands, up to four hands. You can double after splitting. Split aces receive one card each.</li>
+        <li>A two-card blackjack pays 3 to 2. Regular wins pay 1 to 1, and a push returns your wager. A dealer blackjack beats every hand except a player blackjack, which pushes.</li>
+      </ol>
+      <p>The dealer checks for blackjack with an ace or ten-value upcard and stands on all 17s. This table uses six shared decks and reshuffles between rounds at roughly 60% dealt. Insurance and surrender are unavailable.</p>
+      <p>Computer players hit or stand using basic strategy and share the shoe with you.</p>
+      <h3>Practice Hi-Lo</h3>
+      <p>Start at zero after each shuffle. Add 1 for every exposed 2–6, subtract 1 for every exposed 10, face card, or ace, and keep the same count for 7–9. Include computer players’ cards and count the dealer’s face-down card once it’s revealed.</p>
+      <p>Divide your running count by the decks left to get the true count. A positive count suggests more high cards remain. The Warm and Cool labels start at +1 and −1. Hide the count to practice and check your running total as you play.</p>
+      <h3>Read the hand odds</h3>
+      <p>Each row estimates the chances of winning, tying, or losing your active hand against the dealer. Stand keeps your total. Hit takes at least one card and then follows basic hit-or-stand strategy. Double takes exactly one card. For a split pair, the estimates apply to the listed plays on the active hand.</p>
+    </div>
+  </dialog>
+  <dialog id="settings" class="rules" aria-labelledby="settings-title">
+    <div class="rules-head"><h2 id="settings-title">Table settings</h2><form method="dialog"><button class="button outline">Close</button></form></div>
+    <form id="settings-form" class="rules-body">
+      <label for="name">Your display name</label>
+      <input id="name" maxlength="16" autocomplete="nickname" placeholder="You">
+      <label for="count">Computer players</label>
+      <select id="count"><option value="0">None</option><option value="1">1 player</option><option value="2">2 players</option><option value="3">3 players</option><option value="4">4 players</option></select>
+      <div class="settings-actions"><button type="button" class="button outline" data-reset>Reset session</button><button type="submit" class="button primary">Save settings</button></div>
+    </form>
+  </dialog>
+  <dialog id="reset" class="rules" aria-labelledby="reset-title">
+    <div class="rules-head"><h2 id="reset-title">Start a new session?</h2></div>
+    <form method="dialog" class="rules-body">
+      <p>This clears your hand history and restores your play-money bankroll to $1,000.</p>
+      <div class="settings-actions"><button class="button outline" value="cancel">Cancel</button><button class="button primary" value="reset">Start over</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

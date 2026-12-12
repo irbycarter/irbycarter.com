@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#132f2c">
+  <meta name="description" content="Jump over crates in Harbor Hop, a one-button game in the IrbyCarter.com Arcade.">
+  <title>Harbor Hop | IrbyCarter.com Arcade</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./game.js"></script>
+</head>
+<body>
+  <main>
+    <a class="back" href="/arcade/">Arcade</a>
+    <header>
+      <div>
+        <h1>Harbor Hop</h1>
+        <p id="controls">Press <kbd>Space</kbd> or tap the game to jump over the crates.</p>
+      </div>
+      <dl class="scores">
+        <div><dt>Score</dt><dd id="score">0</dd></div>
+        <div><dt>Best</dt><dd id="best">0</dd></div>
+      </dl>
+    </header>
+    <canvas width="960" height="360" aria-label="Harbor Hop game" aria-describedby="controls">
+      Harbor Hop requires a browser that supports canvas.
+    </canvas>
+    <div class="actions">
+      <button id="jump" type="button">Start</button>
+      <p id="message" role="status"></p>
+    </div>
+    <noscript>Enable JavaScript to play Harbor Hop.</noscript>
+  </main>
+</body>
+</html>
