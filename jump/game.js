@@ -7,7 +7,7 @@ const scoreReadout = document.querySelector('#score');
 const bestReadout = document.querySelector('#best');
 const message = document.querySelector('#message');
 const scoreKey = 'irby-arcade-harbor-hop-best';
-const crateColors = ['#ab513d', '#38695c', '#466d82'];
+const crateColors = ['#c65f47', '#438d83', '#7260a1'];
 let run = newRun();
 let previousFrame;
 let best = 0;
@@ -19,8 +19,8 @@ try {
 bestReadout.textContent = best;
 
 const sky = ctx.createLinearGradient(0, 0, 0, field.ground);
-sky.addColorStop(0, '#d8ebe8');
-sky.addColorStop(1, '#f9e7bc');
+sky.addColorStop(0, '#40335f');
+sky.addColorStop(1, '#c77d93');
 
 function box(color, x, y, width, height) {
   ctx.fillStyle = color;
@@ -35,7 +35,7 @@ function circle(color, x, y, radius) {
 }
 
 function mountains() {
-  ctx.fillStyle = '#9cb5ae';
+  ctx.fillStyle = '#635689';
   ctx.beginPath();
   ctx.moveTo(0, 219);
   for (const [x, y] of [[100, 162], [176, 185], [290, 107], [334, 139], [368, 126],
@@ -48,17 +48,19 @@ function mountains() {
 
 function harbor() {
   box(sky, 0, 0, field.width, field.ground);
-  circle('#fff0c9', 730, 91, 44);
+  box('#ffb772', 700, 51, 60, 80);
+  box('#ffb772', 692, 61, 76, 60);
+  box('#ffb772', 684, 73, 92, 36);
   mountains();
-  box('#609895', 0, 226, field.width, 65);
+  box('#397d84', 0, 226, field.width, 65);
 
   const waterShift = (run.distance * 0.11) % 110;
   for (let x = -110; x < field.width + 110; x += 110) {
-    box('#80b0a7', x - waterShift, 245, 53, 2);
-    box('#80b0a7', x - waterShift + 38, 266, 38, 2);
+    box('#70c4b9', x - waterShift, 245, 53, 2);
+    box('#70c4b9', x - waterShift + 38, 266, 38, 2);
   }
 
-  ctx.strokeStyle = '#496963';
+  ctx.strokeStyle = '#332c4d';
   ctx.lineWidth = 4;
   for (const x of [606, 683, 798]) {
     ctx.beginPath();
@@ -72,14 +74,14 @@ function harbor() {
     ctx.stroke();
   }
 
-  box('#d3b18a', 0, field.ground, field.width, 10);
-  box('#846952', 0, field.ground + 10, field.width, field.height - field.ground - 10);
+  box('#e3ac76', 0, field.ground, field.width, 10);
+  box('#85566a', 0, field.ground + 10, field.width, field.height - field.ground - 10);
   const boardShift = run.distance % 102;
   for (let x = -102; x < field.width + 102; x += 102) {
-    box('#594e43', x - boardShift, field.ground + 13, 2, 31);
-    box('#b99876', x - boardShift + 13, field.ground + 23, 38, 2);
+    box('#563c59', x - boardShift, field.ground + 13, 2, 31);
+    box('#bb817e', x - boardShift + 13, field.ground + 23, 38, 2);
   }
-  box('#50453a', 0, field.height - 18, field.width, 18);
+  box('#45344f', 0, field.height - 18, field.width, 18);
 }
 
 function drawCrates() {

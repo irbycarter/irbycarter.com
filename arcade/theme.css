@@ -1,0 +1,161 @@
+@font-face {
+  font-family: Silkscreen;
+  src: url('./silkscreen-bold.ttf') format('truetype');
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --arcade-night: #1a1936;
+  --arcade-ink: #25213a;
+  --arcade-cream: #fff0c9;
+  --arcade-paper: #faf3da;
+  --arcade-orange: #ff9954;
+  --arcade-teal: #62d5c8;
+  --arcade-purple: #523981;
+  --arcade-grid:
+    linear-gradient(#a58bdd19 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, #a58bdd19 1px, transparent 1px) 0 0 / 24px 24px;
+  --arcade-display: Silkscreen, ui-monospace, monospace;
+  --arcade-mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+  --arcade-gutter: clamp(20px, 5vw, 60px);
+}
+
+.arcade-wrap {
+  width: min(1240px, 100%);
+  margin-inline: auto;
+  padding-inline: var(--arcade-gutter);
+}
+
+.arcade-bar {
+  background: #131228;
+  border-bottom: 1px solid #74639a65;
+  color: var(--arcade-cream);
+  font: 700 .875rem/1.2 var(--arcade-mono);
+}
+
+.arcade-bar-inner {
+  min-height: 55px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.arcade-bar a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  color: inherit;
+  text-decoration: none;
+}
+
+.arcade-bar a:hover { color: var(--arcade-teal); }
+.arcade-bar a:focus-visible { outline: 2px solid var(--arcade-teal); outline-offset: 4px; }
+.arcade-return { gap: .6em; }
+.arcade-return span { text-decoration: underline; text-underline-offset: 4px; }
+.arcade-wordmark { font: 700 clamp(.875rem, 3vw, 1.08rem)/1 var(--arcade-display); }
+.arcade-wordmark-dot { color: var(--arcade-orange); }
+
+.arcade-icon {
+  width: 23px;
+  height: 20px;
+  margin-right: 10px;
+  background:
+    linear-gradient(var(--arcade-orange) 0 0) 6px 0 / 8px 6px,
+    linear-gradient(var(--arcade-cream) 0 0) 8px 6px / 4px 7px,
+    linear-gradient(var(--arcade-teal) 0 0) 3px 12px / 17px 4px,
+    linear-gradient(var(--arcade-teal) 0 0) 0 16px / 23px 4px;
+  background-repeat: no-repeat;
+}
+
+body.arcade-game {
+  --ink: var(--arcade-ink);
+  --muted: #514961;
+  --paper: var(--arcade-night);
+  --white: var(--arcade-paper);
+  --line: #cfc0a4;
+  --green: #285954;
+  --soft: #f0e4c5;
+  --gold: var(--arcade-orange);
+  min-height: 100vh;
+  background: var(--arcade-grid), var(--arcade-night);
+  color: var(--arcade-ink);
+}
+
+.arcade-game :focus-visible { outline: 2px solid #895223; outline-offset: 3px; }
+
+.arcade-game :is(.page-header, .masthead) {
+  background: #292348;
+  color: var(--arcade-cream);
+  border-bottom: 3px solid var(--arcade-orange);
+}
+
+.arcade-game .brand h1 {
+  color: var(--arcade-orange);
+  font: 700 clamp(1.05rem, 2.7vw, 1.65rem)/1.2 var(--arcade-display);
+  letter-spacing: 0;
+}
+
+.arcade-game .brand :is(p, .brand-subtitle) { color: var(--arcade-cream); }
+
+.arcade-game :is(.brand-icon, .lobby-mark) {
+  border: 1px solid #89e4d7;
+  border-radius: 0;
+  background: var(--arcade-teal);
+  color: var(--arcade-night);
+  box-shadow: 3px 3px #15132b;
+}
+
+.arcade-game :is(.panel, .game-panel, .coach-panel, .history-panel, .odds-panel, .tourney-panel, dialog) {
+  border: 2px solid #3c2e54;
+  border-radius: 0;
+  background: var(--arcade-paper);
+  box-shadow: 4px 4px #100e25;
+}
+
+.arcade-game :is(.panel-head, .panel-heading, .game-header, .side-head, .rules-head, .history-panel summary) {
+  min-height: 36px;
+  padding: 6px 8px;
+  background: var(--arcade-purple);
+  color: var(--arcade-cream);
+}
+
+.arcade-game :is(.panel-head, .game-header) p { color: var(--arcade-cream); }
+.arcade-game :is(.side-head, .panel-heading, .history-panel summary) { margin-bottom: 8px; }
+.arcade-game :is(.side-head > span, .history-panel summary::after) { color: var(--arcade-cream); }
+
+.arcade-game h2 {
+  color: inherit;
+  font: 700 clamp(.875rem, 1.7vw, 1.08rem)/1.25 var(--arcade-display);
+  letter-spacing: 0;
+}
+
+.arcade-game :is(.button, .toggle, .mode-switch, .mode-switch button, .form-tabs button, .lobby, .hand-label) {
+  border-radius: 0;
+}
+
+.arcade-game .primary { background: var(--arcade-orange); border-color: #a45025; color: var(--arcade-ink); }
+.arcade-game .primary:hover:not(:disabled) { background: #ffb06f; }
+
+.arcade-game .outline {
+  background: var(--arcade-paper);
+  border-color: #bcad92;
+  color: var(--arcade-ink);
+}
+
+.arcade-game .outline:hover:not(:disabled) { background: #fff9e9; border-color: #7b6b56; }
+.arcade-game :is(.page-header, .masthead) .outline:hover:not(:disabled) { background: var(--arcade-teal); }
+.arcade-game :is(.panel-head, .game-header, .side-head, .rules-head, .page-header, .masthead) :focus-visible { outline-color: var(--arcade-teal); }
+.arcade-game .hand-label { border-color: #cbbbe4; color: var(--arcade-cream); }
+.arcade-game .mode-switch { border-color: #7a65a2; background: #262044; }
+.arcade-game .mode-switch button { color: var(--arcade-cream); }
+.arcade-game .mode-switch button[aria-pressed=true] { color: var(--arcade-night); background: var(--arcade-teal); }
+.arcade-game .mode-switch button:focus-visible { outline-color: var(--arcade-teal); }
+.arcade-game :is(.game-panel > .felt, .game > .table) { border: 2px solid #3c2e54; border-radius: 0; }
+.arcade-game dialog::backdrop { background: #131228c9; }
+
+@media (max-width: 420px) {
+  .arcade-game .brand-icon { display: none; }
+  .arcade-game .mode-switch button { padding-inline: 8px; }
+}

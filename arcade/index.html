@@ -3,127 +3,91 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1a1936">
   <meta name="description" content="Play Poker, Spades, Blackjack, and Harbor Hop in the IrbyCarter.com Arcade.">
   <title>Arcade | IrbyCarter.com</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --paper: #f2f3f5;
-      --ink: #0f1319;
-      --slate: #5c6672;
-      --line: #e0e3e8;
-      --signal: #c9820b;
-      --display: 'Archivo', system-ui, sans-serif;
-      --mono: 'JetBrains Mono', ui-monospace, monospace;
-    }
-
-    *, *::before, *::after { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: var(--paper);
-      color: var(--ink);
-      font: 1.0625rem/1.6 'Source Serif 4', Georgia, serif;
-    }
-    a:focus-visible { outline: 2px solid var(--signal); outline-offset: 4px; }
-    .wrap { max-width: 1120px; margin: 0 auto; padding-inline: clamp(20px, 5vw, 64px); }
-    header { border-bottom: 1px solid var(--line); }
-    header .wrap { display: flex; align-items: center; min-height: 64px; }
-    .home {
-      color: var(--ink);
-      font: 800 1.125rem var(--display);
-      text-decoration: none;
-    }
-    .home span { color: var(--signal); }
-    main { padding-block: clamp(48px, 10vw, 104px); }
-    h1 { margin: 0 0 36px; font: 800 clamp(3.5rem, 10vw, 6rem)/1 var(--display); }
-    .games {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 20px;
-    }
-    @media (max-width: 1000px) { .games { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 560px) { .games { grid-template-columns: minmax(0, 1fr); } }
-    .game {
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      border: 1px solid var(--line);
-      background: #fff;
-    }
-    .game-art {
-      display: grid;
-      min-height: 136px;
-      place-items: center;
-      background: radial-gradient(ellipse at 50% 0%, #205641, #102d24 85%);
-      color: #e8d4a3;
-      font: 4rem/1 Georgia, serif;
-    }
-    .game-art.spades { background: radial-gradient(ellipse at 50% 0%, #2b6054, #17332f 85%); }
-    .game-art.blackjack { background: radial-gradient(ellipse at 50% 0%, #68543a, #30291e 85%); }
-    .game-art.harbor { background: radial-gradient(ellipse at 50% 0%, #487776, #203d42 85%); }
-    .game-copy { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: 24px; }
-    h2 { margin: 0; font: 600 1.375rem/1.2 var(--display); }
-    p { margin: 10px 0 20px; color: var(--slate); }
-    .play {
-      display: inline-flex;
-      align-items: center;
-      min-height: 44px;
-      margin-top: auto;
-      padding: 0 15px;
-      border: 1px solid var(--ink);
-      border-radius: 999px;
-      background: var(--ink);
-      color: #fff;
-      font: 500 .875rem var(--mono);
-      text-decoration: none;
-    }
-    .play:hover { border-color: #323945; background: #323945; }
-  </style>
+  <link rel="stylesheet" href="./theme.css">
+  <link rel="stylesheet" href="./lobby.css">
 </head>
-<body>
-  <header>
-    <div class="wrap">
-      <a class="home" href="/" aria-label="IrbyCarter.com home">AC<span>.</span></a>
-    </div>
+<body class="arcade-lobby">
+  <header class="arcade-bar">
+    <nav class="arcade-wrap arcade-bar-inner" aria-label="Arcade navigation">
+      <a class="arcade-wordmark" href="/arcade/" aria-current="page"><span class="arcade-icon" aria-hidden="true"></span> IrbyCarter<span class="arcade-wordmark-dot">.</span></a>
+      <a class="arcade-return" href="/">← <span>Portfolio</span></a>
+    </nav>
   </header>
-  <main class="wrap">
-    <h1>Arcade</h1>
-    <div class="games">
-      <article class="game">
-        <div class="game-art" aria-hidden="true">♠</div>
-        <div class="game-copy">
-          <h2>Emerald Reign Poker Academy</h2>
-          <p>Practice Texas Hold’em solo, join friends at a private table, or play a tournament.</p>
-          <a class="play" href="/poker/">Play poker</a>
+  <main>
+    <section class="arcade-hero" aria-labelledby="arcade-title">
+      <div class="arcade-wrap hero-inner">
+        <div class="hero-copy">
+          <h1 id="arcade-title"><span>The</span> Arcade</h1>
+          <p>Play a hand at the card tables or jump the docks in Harbor Hop.</p>
+          <a class="arcade-button hero-button" href="#games">Browse games <span aria-hidden="true">↓</span></a>
         </div>
-      </article>
-      <article class="game">
-        <div class="game-art spades" aria-hidden="true">♠</div>
-        <div class="game-copy">
-          <h2>Emerald Reign Spades Academy</h2>
-          <p>Play partnership Spades with computer players and get tips on bidding and tricks.</p>
-          <a class="play" href="/spades/">Play Spades</a>
+        <div class="hero-art" aria-hidden="true">
+          <span class="art-burst"></span>
+          <span class="pixel-spark spark-one"></span>
+          <span class="pixel-spark spark-two"></span>
+          <span class="pixel-spark spark-three"></span>
+          <img src="./cabinet.webp" width="1024" height="1536" alt="" fetchpriority="high">
         </div>
-      </article>
-      <article class="game">
-        <div class="game-art blackjack" aria-hidden="true">♦</div>
-        <div class="game-copy">
-          <h2>Emerald Reign Blackjack Academy</h2>
-          <p>Practice six-deck blackjack with play money, live odds, and a table coach.</p>
-          <a class="play" href="/blackjack/">Play Blackjack</a>
+      </div>
+    </section>
+    <section class="library" id="games" aria-labelledby="library-title">
+      <div class="library-heading">
+        <div class="arcade-wrap">
+          <h2 id="library-title"><span class="pixel-spark" aria-hidden="true"></span> Game library</h2>
         </div>
-      </article>
-      <article class="game">
-        <div class="game-art harbor" aria-hidden="true">⚓︎</div>
-        <div class="game-copy">
-          <h2>Harbor Hop</h2>
-          <p>Press Space or tap to jump over crates along the waterfront. See how far you can go.</p>
-          <a class="play" href="/jump/">Play Harbor Hop</a>
-        </div>
-      </article>
-    </div>
+      </div>
+      <div class="arcade-wrap games">
+        <article class="game-window">
+          <div class="window-heading"><h3>Poker</h3><span class="window-square" aria-hidden="true"></span></div>
+          <div class="game-art poker-art" aria-hidden="true">
+            <span class="art-card">A<span>♠</span></span><span class="art-card red-suit">K<span>♥</span></span>
+            <span class="art-chip"></span>
+          </div>
+          <div class="game-copy">
+            <p>Play Texas Hold’em solo, with friends, or in a tournament.</p>
+            <a class="arcade-button" href="/poker/">Play Poker <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        <article class="game-window">
+          <div class="window-heading"><h3>Spades</h3><span class="window-square" aria-hidden="true"></span></div>
+          <div class="game-art spades-art" aria-hidden="true">
+            <span class="art-card art-card-back"></span><span class="art-card">A<span>♠</span></span>
+            <span class="pixel-spark"></span>
+          </div>
+          <div class="game-copy">
+            <p>Bid and play tricks with a partner and a built-in coach.</p>
+            <a class="arcade-button" href="/spades/">Play Spades <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        <article class="game-window">
+          <div class="window-heading"><h3>Blackjack</h3><span class="window-square" aria-hidden="true"></span></div>
+          <div class="game-art blackjack-art" aria-hidden="true">
+            <span class="art-card red-suit">A<span>♦</span></span><span class="art-card">J<span>♣</span></span>
+            <span class="art-chip"></span>
+          </div>
+          <div class="game-copy">
+            <p>Practice six-deck Blackjack with play money and live odds.</p>
+            <a class="arcade-button" href="/blackjack/">Play Blackjack <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        <article class="game-window">
+          <div class="window-heading"><h3>Harbor Hop</h3><span class="window-square" aria-hidden="true"></span></div>
+          <div class="game-art harbor-art" aria-hidden="true">
+            <span class="art-sun"></span><span class="art-dock"></span><span class="art-crate"></span>
+          </div>
+          <div class="game-copy">
+            <p>Jump over crates along the waterfront and beat your best run.</p>
+            <a class="arcade-button" href="/jump/">Play Harbor Hop <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+      </div>
+    </section>
   </main>
+  <footer class="arcade-footer">
+    <div class="arcade-wrap"><a href="/">← Back to IrbyCarter.com</a></div>
+  </footer>
 </body>
 </html>

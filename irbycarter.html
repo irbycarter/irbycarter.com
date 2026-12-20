@@ -45,7 +45,7 @@
   ::selection{background:var(--signal-soft);}
   :focus-visible{outline:2px solid var(--signal);outline-offset:3px;border-radius:2px;}
 
-  /* ---------- ambient telemetry field ---------- */
+  /* ---------- ambient starfield ---------- */
   #field{
     position:fixed;inset:0;width:100%;height:100%;
     z-index:0;pointer-events:none;
@@ -131,7 +131,6 @@
     letter-spacing:.06em;margin-top:auto;padding-top:56px;
     display:flex;gap:20px;flex-wrap:wrap;
   }
-  .readout i{font-style:normal;color:var(--signal);}
 
   /* ---------- sections ---------- */
   section{padding:96px 0;border-top:1px solid var(--line);}
@@ -246,8 +245,6 @@
       </div>
       <div class="readout rise" aria-hidden="true">
         <span>SEATTLE, WA · 47.61°N 122.33°W</span>
-        <span>NODES <i id="n-nodes">—</i></span>
-        <span>LINKS <i id="n-links">—</i></span>
       </div>
     </section>
 
@@ -351,7 +348,7 @@
 
         <article class="card">
           <h3>This Site</h3>
-          <p>One HTML file. The field behind this text is a canvas simulation — nodes drift, and draw a link when they come within range of each other.</p>
+          <p>The sky behind this text is drawn on a canvas, with twinkling stars and the occasional shooting star.</p>
           <div class="stack"><span>HTML</span><span>CANVAS</span><span>NO FRAMEWORK</span></div>
         </article>
 
@@ -390,121 +387,8 @@
   </div>
 </main>
 
+<script src="/starfield.js" defer></script>
 <script>
-/* ---------------------------------------------------------
-   Telemetry field — drifting nodes that link when in range.
-   The idea your friend's site uses (constellation particles),
-   pointed at your subject: devices forming an ad-hoc network.
-   --------------------------------------------------------- */
-(function () {
-  const canvas = document.getElementById('field');
-  const ctx = canvas.getContext('2d');
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  const CFG = {
-    density: 12000,   // one node per N px² — higher = fewer nodes
-    maxNodes: 130,
-    linkDist: 148,    // px before two nodes draw a link
-    speed: 0.16,      // base drift
-    cursorPull: 120   // radius the cursor influences
-  };
-
-  let w, h, dpr, nodes = [], links = 0;
-  const mouse = { x: -9999, y: -9999 };
-
-  function resize() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-    w = canvas.clientWidth;
-    h = canvas.clientHeight;
-    canvas.width = w * dpr;
-    canvas.height = h * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    seed();
-  }
-
-  function seed() {
-    const count = Math.min(CFG.maxNodes, Math.round((w * h) / CFG.density));
-    nodes = Array.from({ length: count }, () => ({
-      x: Math.random() * w,
-      y: Math.random() * h,
-      vx: (Math.random() - 0.5) * CFG.speed,
-      vy: (Math.random() - 0.5) * CFG.speed,
-      r: Math.random() * 1.6 + 0.9,
-      hot: Math.random() < 0.14        // a few carry the signal color
-    }));
-    document.getElementById('n-nodes').textContent = count;
-  }
-
-  function step() {
-    ctx.clearRect(0, 0, w, h);
-    links = 0;
-
-    for (const n of nodes) {
-      if (!reduce) {
-        n.x += n.vx;
-        n.y += n.vy;
-        if (n.x < -20) n.x = w + 20;
-        if (n.x > w + 20) n.x = -20;
-        if (n.y < -20) n.y = h + 20;
-        if (n.y > h + 20) n.y = -20;
-      }
-      ctx.beginPath();
-      ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-      ctx.fillStyle = n.hot ? 'rgba(201,130,11,.55)' : 'rgba(92,102,114,.34)';
-      ctx.fill();
-    }
-
-    for (let i = 0; i < nodes.length; i++) {
-      const a = nodes[i];
-
-      // link to cursor
-      const mdx = a.x - mouse.x, mdy = a.y - mouse.y;
-      const md = Math.hypot(mdx, mdy);
-      if (md < CFG.cursorPull) {
-        ctx.beginPath();
-        ctx.moveTo(a.x, a.y);
-        ctx.lineTo(mouse.x, mouse.y);
-        ctx.strokeStyle = 'rgba(201,130,11,' + (0.22 * (1 - md / CFG.cursorPull)).toFixed(3) + ')';
-        ctx.lineWidth = 0.8;
-        ctx.stroke();
-      }
-
-      // link to neighbors
-      for (let j = i + 1; j < nodes.length; j++) {
-        const b = nodes[j];
-        const dx = a.x - b.x, dy = a.y - b.y;
-        const d = Math.hypot(dx, dy);
-        if (d < CFG.linkDist) {
-          links++;
-          const alpha = 0.20 * (1 - d / CFG.linkDist);
-          ctx.beginPath();
-          ctx.moveTo(a.x, a.y);
-          ctx.lineTo(b.x, b.y);
-          ctx.strokeStyle = (a.hot || b.hot)
-            ? 'rgba(201,130,11,' + alpha.toFixed(3) + ')'
-            : 'rgba(92,102,114,' + alpha.toFixed(3) + ')';
-          ctx.lineWidth = 0.7;
-          ctx.stroke();
-        }
-      }
-    }
-    requestAnimationFrame(step);
-  }
-
-  // live link counter, throttled so it reads like a gauge, not a strobe
-  setInterval(() => {
-    const el = document.getElementById('n-links');
-    if (el) el.textContent = links;
-  }, 700);
-
-  window.addEventListener('resize', resize);
-  window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
-  window.addEventListener('mouseout', () => { mouse.x = mouse.y = -9999; });
-
-  resize();
-  step();
-})();
-
 /* header background on scroll */
 const hdr = document.getElementById('hdr');
 addEventListener('scroll', () => hdr.classList.toggle('stuck', scrollY > 40), { passive: true });

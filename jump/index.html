@@ -3,15 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#132f2c">
+  <meta name="theme-color" content="#1a1936">
   <meta name="description" content="Jump over crates in Harbor Hop, a one-button game in the IrbyCarter.com Arcade.">
   <title>Harbor Hop | IrbyCarter.com Arcade</title>
   <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="/arcade/theme.css">
   <script type="module" src="./game.js"></script>
 </head>
-<body>
+<body class="arcade-game harbor-game">
+  <nav class="arcade-bar" aria-label="Arcade navigation">
+    <div class="arcade-wrap arcade-bar-inner">
+      <a class="arcade-return" href="/arcade/">← <span>Arcade</span></a>
+      <a class="arcade-wordmark" href="/" aria-label="IrbyCarter.com home"><span class="arcade-icon" aria-hidden="true"></span> IrbyCarter<span class="arcade-wordmark-dot">.</span></a>
+    </div>
+  </nav>
   <main>
-    <a class="back" href="/arcade/">Arcade</a>
     <header>
       <div>
         <h1>Harbor Hop</h1>
