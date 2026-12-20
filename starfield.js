@@ -10,9 +10,10 @@
 
   function draw(time) {
     context.clearRect(0, 0, width, height);
+    const animateStars = !motion.matches;
 
     for (const star of stars) {
-      const twinkle = motion.matches ? 0 : Math.sin(time / star.period + star.phase) * 0.14;
+      const twinkle = animateStars && star.twinkles ? Math.sin(time / star.period + star.phase) * 0.18 : 0;
       context.fillStyle = star.color;
       context.globalAlpha = star.brightness + twinkle;
       const { x, y, size } = star;
@@ -76,7 +77,8 @@
         size: sparkle ? 2.8 + Math.random() * 2.2 : 0.55 + Math.random() * 0.85,
         color: Math.random() < (sparkle ? 0.48 : 0.16) ? gold : slate,
         brightness: sparkle ? 0.42 + Math.random() * 0.22 : 0.22 + Math.random() * 0.22,
-        period: 700 + Math.random() * 1150,
+        twinkles: Math.random() < 0.25,
+        period: 600 + Math.random() * 850,
         phase: Math.random() * Math.PI * 2,
         sparkle,
       };
@@ -100,7 +102,7 @@
         dx: width * (0.64 + Math.random() * 0.23),
         dy: Math.min(height * 0.35, width * 0.42),
       };
-      nextMeteor = time + 10500 + Math.random() * 8000;
+      nextMeteor = time + 5250 + Math.random() * 4000;
     }
     if (meteor && time - meteor.start >= 1250) meteor = null;
     draw(time);
@@ -112,7 +114,7 @@
     meteor = null;
     draw(performance.now());
     if (!motion.matches) {
-      nextMeteor = performance.now() + 3500;
+      nextMeteor = performance.now() + 1750;
       frame = requestAnimationFrame(animate);
     }
   }

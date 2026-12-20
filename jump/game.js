@@ -1,4 +1,4 @@
-import { advance, field, hop, newRun, score } from './engine.js';
+import { advance, field, hop, newRun, score } from './engine.js?v=2';
 
 const canvas = document.querySelector('canvas');
 const ctx = canvas.getContext('2d');
@@ -7,7 +7,12 @@ const scoreReadout = document.querySelector('#score');
 const bestReadout = document.querySelector('#best');
 const message = document.querySelector('#message');
 const scoreKey = 'irby-arcade-harbor-hop-best';
-const crateColors = ['#c65f47', '#438d83', '#7260a1'];
+const zombieColors = ['#9fbe68', '#77ba91', '#91ac80'];
+const buildings = [
+  [0, 92, 47], [39, 68, 83], [107, 105, 62], [191, 85, 49], [250, 72, 104],
+  [318, 110, 63], [407, 63, 95], [483, 86, 67], [568, 92, 43], [651, 94, 83],
+  [741, 73, 50], [814, 66, 105], [878, 82, 61],
+];
 let run = newRun();
 let previousFrame;
 let best = 0;
@@ -19,114 +24,151 @@ try {
 bestReadout.textContent = best;
 
 const sky = ctx.createLinearGradient(0, 0, 0, field.ground);
-sky.addColorStop(0, '#40335f');
-sky.addColorStop(1, '#c77d93');
+sky.addColorStop(0, '#261d42');
+sky.addColorStop(1, '#885273');
 
 function box(color, x, y, width, height) {
   ctx.fillStyle = color;
   ctx.fillRect(x, y, width, height);
 }
 
-function circle(color, x, y, radius) {
-  ctx.fillStyle = color;
-  ctx.beginPath();
-  ctx.arc(x, y, radius, 0, 2 * Math.PI);
-  ctx.fill();
-}
-
-function mountains() {
-  ctx.fillStyle = '#635689';
-  ctx.beginPath();
-  ctx.moveTo(0, 219);
-  for (const [x, y] of [[100, 162], [176, 185], [290, 107], [334, 139], [368, 126],
-    [457, 186], [541, 154], [642, 206], [747, 172], [867, 199], [960, 152], [960, 236], [0, 236]]) {
-    ctx.lineTo(x, y);
-  }
-  ctx.closePath();
-  ctx.fill();
-}
-
-function harbor() {
+function city() {
   box(sky, 0, 0, field.width, field.ground);
-  box('#ffb772', 700, 51, 60, 80);
-  box('#ffb772', 692, 61, 76, 60);
-  box('#ffb772', 684, 73, 92, 36);
-  mountains();
-  box('#397d84', 0, 226, field.width, 65);
-
-  const waterShift = (run.distance * 0.11) % 110;
-  for (let x = -110; x < field.width + 110; x += 110) {
-    box('#70c4b9', x - waterShift, 245, 53, 2);
-    box('#70c4b9', x - waterShift + 38, 266, 38, 2);
+  for (const [x, y] of [[73, 59], [191, 84], [358, 46], [510, 107], [854, 68], [892, 130]]) {
+    box('#e6c2bc', x, y, 3, 3);
   }
 
-  ctx.strokeStyle = '#332c4d';
-  ctx.lineWidth = 4;
-  for (const x of [606, 683, 798]) {
-    ctx.beginPath();
-    ctx.moveTo(x - 16, 226);
-    ctx.lineTo(x, 158);
-    ctx.lineTo(x + 65, 151);
-    ctx.moveTo(x, 158);
-    ctx.lineTo(x + 9, 226);
-    ctx.moveTo(x + 52, 152);
-    ctx.lineTo(x + 52, 196);
-    ctx.stroke();
-  }
+  box('#ffda9e', 710, 41, 62, 88);
+  box('#ffda9e', 699, 49, 84, 72);
+  box('#ffda9e', 691, 60, 100, 50);
+  box('#e7ad8e', 705, 91, 20, 7);
+  box('#e7ad8e', 752, 58, 17, 9);
+  box('#e7ad8e', 738, 106, 13, 7);
 
-  box('#e3ac76', 0, field.ground, field.width, 10);
-  box('#85566a', 0, field.ground + 10, field.width, field.height - field.ground - 10);
-  const boardShift = run.distance % 102;
-  for (let x = -102; x < field.width + 102; x += 102) {
-    box('#563c59', x - boardShift, field.ground + 13, 2, 31);
-    box('#bb817e', x - boardShift + 13, field.ground + 23, 38, 2);
+  box('#403450', 0, 256, field.width, 35);
+  const skylineShift = Math.round(run.distance * 0.12) % field.width;
+  ctx.save();
+  ctx.translate(-skylineShift, 0);
+  for (const offset of [0, field.width]) {
+    for (const [left, width, height] of buildings) {
+      const x = left + offset;
+      const roof = 256 - height;
+      box('#403450', x, roof, width, height);
+      box('#403450', x + 7, roof - 7, width - 14, 7);
+      for (let windowX = x + 12; windowX < x + width - 8; windowX += 19) {
+        box('#a27389', windowX, roof + 14, 5, 9);
+        box('#64506c', windowX, roof + 31, 5, 9);
+      }
+    }
   }
-  box('#45344f', 0, field.height - 18, field.width, 18);
+  ctx.restore();
+
+  box('#cf967f', 0, field.ground, field.width, 6);
+  box('#4e3d59', 0, field.ground + 6, field.width, 11);
+  box('#30283c', 0, field.ground + 17, field.width, field.height - field.ground - 17);
+  const roadShift = Math.round(run.distance) % 112;
+  for (let x = -112; x < field.width; x += 112) {
+    box('#8a686e', x - roadShift, 330, 51, 3);
+  }
 }
 
-function drawCrates() {
-  for (const crate of run.crates) {
-    const x = crate.x - run.distance;
+function drawZombies() {
+  for (const zombie of run.zombies) {
+    const x = Math.round(zombie.x - run.distance);
     if (x > field.width) continue;
-    const y = field.ground - crate.height;
-    box('#243532', x, y, crate.width, crate.height);
-    box(crateColors[crate.color], x + 3, y + 3, crate.width - 6, crate.height - 6);
-    box('#f3d59a', x + 7, y + 7, crate.width - 14, 3);
-    for (let offset = 10; offset < crate.width - 5; offset += 11) {
-      box('#25332d55', x + offset, y + 14, 2, crate.height - 19);
-    }
+    const y = field.ground - zombie.height;
+    const skin = zombieColors[zombie.color];
+    const gait = Math.round(Math.sin(run.distance / 15 + zombie.x) * 3);
+
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(zombie.width / 40, zombie.height / 44);
+
+    box('#292037', 14, 26, 20, 9);
+    box('#292037', 15 + gait, 33, 7, 11);
+    box('#292037', 27 - gait, 32, 7, 12);
+    box('#80608b', 13, 18, 23, 13);
+    box('#644c76', 29, 18, 7, 13);
+    box('#292037', 13, 0, 23, 19);
+    box(skin, 15, 3, 18, 15);
+    box('#605373', 27, 3, 6, 5);
+    box('#292037', 17, 8, 4, 4);
+    box('#292037', 23, 8, 4, 4);
+    box('#524559', 18, 15, 7, 2);
+    box('#292037', 0, 21, 20, 8);
+    box(skin, 0, 22, 8, 5);
+    box('#98759d', 8, 22, 12, 5);
+    ctx.restore();
   }
 }
 
 function drawRunner() {
-  const x = field.runnerX;
-  const ground = field.ground;
-  const y = ground - 52 - run.height;
-  const stride = run.phase === 'running' && run.height === 0 ? Math.sin(run.distance / 9) * 6 : 0;
-  box('#514a3f55', x - 5, ground - 2, field.runnerWidth + 9, 2);
+  const { runnerX: x, ground, runnerWidth } = field;
+  const y = ground - 68 - Math.round(run.height);
+  const airborne = run.height > 0;
+  const stride = run.phase === 'running' && !airborne ? Math.round(Math.sin(run.distance / 9) * 5) : 0;
+  const ink = '#211a31';
+  const skin = '#82442d';
+  const lightSkin = '#b8754d';
 
-  ctx.strokeStyle = '#213436';
-  ctx.lineWidth = 7;
-  ctx.beginPath();
-  ctx.moveTo(x + 15, y + 31);
-  ctx.lineTo(x + 12 + stride, y + 47);
-  ctx.lineTo(x + 18 + stride, y + 48);
-  ctx.moveTo(x + 23, y + 30);
-  ctx.lineTo(x + 25 - stride, y + 47);
-  ctx.lineTo(x + 31 - stride, y + 48);
-  ctx.stroke();
+  box('#241d35a0', x - 5, ground - 2, runnerWidth + 9, 2);
+  ctx.save();
+  ctx.translate(x, y);
 
-  box('#6e4437', x + 1, y + 19, 12, 16);
-  box('#d29a37', x + 8, y + 17, 21, 22);
-  box('#f7c960', x + 15, y + 17, 16, 18);
-  circle('#e1a63f', x + 22, y + 12, 12);
-  circle('#714737', x + 27, y + 13, 7);
-  box('#fbce67', x + 12, y + 7, 25, 4);
+  // Tuck the lead leg while jumping. Keep the sword outside the collision box.
+  const backFoot = 10 + stride;
+  const frontFoot = airborne ? 30 : 23 - stride;
+  const frontY = airborne ? 56 : 63;
+  box(ink, 11, 48, 18, 9);
+  box('#3a2b52', 11, 54, 9, 9);
+  box('#3a2b52', backFoot, 59, 9, 7);
+  box(ink, backFoot - 1, 64, 13, 4);
+  box('#55416d', 22, 52, 10, 7);
+  box('#55416d', frontFoot, frontY - 3, 9, 7);
+  box(ink, frontFoot - 1, frontY + 1, 14, 4);
+
+  // Shoulders, jacket, and the arm carrying the hilt.
+  box(ink, 9, 28, 27, 23);
+  box('#318b83', 11, 30, 23, 19);
+  box('#65b9a5', 22, 30, 11, 10);
+  box('#2e595f', 11, 42, 23, 7);
+  box('#dfb367', 26, 45, 7, 3);
+  box(ink, 26, 36, 19, 9);
+  box('#65b9a5', 26, 36, 9, 7);
+  box(lightSkin, 35, 37, 10, 6);
+
+  // The blade and crossguard read at the small in-game scale.
+  box('#d6a85f', 42, 29, 5, 14);
+  box('#fbd58c', 38, 31, 14, 4);
+  box('#476071', 44, 11, 7, 20);
+  box('#cfebdf', 46, 11, 4, 18);
+  box('#cfebdf', 48, 7, 5, 10);
+  box('#f7f7ec', 50, 4, 3, 7);
+
+  // Locs trail behind the head in separate, stepped strands.
+  box(ink, 7, 9, 26, 18);
+  box(ink, 5, 14, 9, 22);
+  box(ink, 1, 20, 7, 13);
+  box(ink, 0, 30, 5, 5);
+  box(ink, 6, 34, 6, 5);
+  box(ink, 13, 21, 6, 15);
+  box('#53384a', 4, 21, 3, 10);
+  box('#53384a', 9, 18, 3, 15);
+  box('#53384a', 14, 16, 3, 10);
+  box(skin, 17, 16, 16, 13);
+  box(lightSkin, 26, 16, 8, 11);
+  box(lightSkin, 32, 20, 4, 4);
+  box(skin, 20, 26, 7, 5);
+  box(ink, 29, 18, 3, 3);
+  box('#ed8a78', 13, 12, 20, 4);
+  box('#eac479', 17, 23, 3, 5);
+
+  ctx.restore();
 }
 
 function draw() {
-  harbor();
-  drawCrates();
+  city();
+  drawZombies();
   drawRunner();
 }
 
