@@ -8,26 +8,43 @@
   const gold = '#c9820b';
   let width, height, stars, frame, meteor, nextMeteor;
 
+  function sparklePath(x, y, size) {
+    const inset = size * 0.24;
+    const arm = size * 0.8;
+    context.moveTo(x, y - size);
+    context.lineTo(x + inset, y - inset);
+    context.lineTo(x + arm, y);
+    context.lineTo(x + inset, y + inset);
+    context.lineTo(x, y + size);
+    context.lineTo(x - inset, y + inset);
+    context.lineTo(x - arm, y);
+    context.lineTo(x - inset, y - inset);
+    context.closePath();
+  }
+
   function draw(time) {
     context.clearRect(0, 0, width, height);
     const animateStars = !motion.matches;
 
     for (const star of stars) {
-      const twinkle = animateStars && star.twinkles ? Math.sin(time / star.period + star.phase) * 0.18 : 0;
+      const twinkling = animateStars && star.twinkles;
+      const pulse = twinkling ? ((1 + Math.sin(time / star.period + star.phase)) / 2) ** 3 : 0;
+      const { x, y } = star;
       context.fillStyle = star.color;
-      context.globalAlpha = star.brightness + twinkle;
-      const { x, y, size } = star;
+
+      if (pulse > 0.1) {
+        context.globalAlpha = (pulse - 0.1) * 0.55;
+        context.beginPath();
+        sparklePath(x, y, 3 + 6 * pulse);
+        context.fill();
+      }
+
+      const base = twinkling ? star.brightness * 0.74 : star.brightness;
+      const size = star.size * (1 + 0.55 * pulse);
+      context.globalAlpha = base + (0.96 - base) * pulse;
       context.beginPath();
       if (star.sparkle) {
-        context.moveTo(x, y - size);
-        context.lineTo(x + size * 0.28, y - size * 0.28);
-        context.lineTo(x + size * 0.8, y);
-        context.lineTo(x + size * 0.28, y + size * 0.28);
-        context.lineTo(x, y + size);
-        context.lineTo(x - size * 0.28, y + size * 0.28);
-        context.lineTo(x - size * 0.8, y);
-        context.lineTo(x - size * 0.28, y - size * 0.28);
-        context.closePath();
+        sparklePath(x, y, size);
       } else {
         context.arc(x, y, size, 0, Math.PI * 2);
       }
@@ -78,7 +95,7 @@
         color: Math.random() < (sparkle ? 0.48 : 0.16) ? gold : slate,
         brightness: sparkle ? 0.42 + Math.random() * 0.22 : 0.22 + Math.random() * 0.22,
         twinkles: Math.random() < 0.25,
-        period: 600 + Math.random() * 850,
+        period: 450 + Math.random() * 650,
         phase: Math.random() * Math.PI * 2,
         sparkle,
       };
