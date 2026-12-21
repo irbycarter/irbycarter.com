@@ -60,15 +60,16 @@
       }
       context.fill();
     }
-    context.globalAlpha = 1;
-
+    const goldPulse = animateStars ? flicker(goldenStar, time) : 0;
     const { x: goldX, y: goldY, size: goldSize, glow } = goldenStar;
+    context.globalAlpha = animateStars ? 0.52 + 0.48 * goldPulse : 1;
     context.fillStyle = glow;
     context.fillRect(goldX - 2 * goldSize, goldY - 2 * goldSize, 4 * goldSize, 4 * goldSize);
     context.fillStyle = gold;
     context.beginPath();
-    sparklePath(goldX, goldY, goldSize);
+    sparklePath(goldX, goldY, goldSize * (1 + 0.4 * goldPulse));
     context.fill();
+    context.globalAlpha = 1;
 
     if (!meteor) return;
     const progress = (time - meteor.start) / meteorDuration;
@@ -125,7 +126,7 @@
     const glow = context.createRadialGradient(x, y, 0, x, y, 2 * size);
     glow.addColorStop(0, '#e6a62b70');
     glow.addColorStop(1, '#e6a62b00');
-    goldenStar = { x, y, size, glow };
+    goldenStar = { x, y, size, glow, period: 22000, phase: 0.18 };
 
     meteor = null;
     draw(performance.now());
