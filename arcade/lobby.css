@@ -43,7 +43,7 @@
 
 .hero-copy p {
   max-width: 39ch;
-  margin: 16px 0 18px;
+  margin: 16px 0 0;
   text-wrap: pretty;
 }
 
@@ -65,17 +65,6 @@
 .arcade-button span { font-family: var(--arcade-mono); }
 .arcade-button:hover { background: #6b4a9d; }
 .arcade-button:focus-visible { outline-color: var(--arcade-purple); }
-
-.hero-button {
-  border-color: #101027;
-  background: var(--arcade-teal);
-  color: var(--arcade-night);
-  font-size: 1rem;
-  box-shadow: 4px 4px #101027;
-}
-
-.hero-button:hover { background: #9aede3; }
-.hero-button:focus-visible { outline-color: var(--arcade-teal); }
 
 .hero-art {
   position: relative;
@@ -128,7 +117,7 @@
 }
 
 .library-heading {
-  padding-block: 13px;
+  padding-block: 7.5px;
   border-bottom: 3px solid var(--arcade-ink);
   background: var(--arcade-orange);
 }
@@ -295,7 +284,7 @@
 @media (max-width: 590px) {
   .hero-inner { grid-template-columns: 1fr; padding-block: 22px 12px; }
   .hero-copy h1 { font-size: clamp(2.6rem, 11.6vw, 4.25rem); }
-  .hero-copy p { margin-block: 12px 14px; font-size: .9375rem; }
+  .hero-copy p { margin-top: 12px; font-size: .9375rem; }
   .hero-art { margin-top: 6px; }
   .hero-art img { height: clamp(155px, 42vw, 215px); }
   .art-burst { inset-inline: 6%; }

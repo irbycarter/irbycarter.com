@@ -9,7 +9,7 @@ GitHub Pages publishes the `main` branch. Each game has its own URL and source f
 | `/blackjack/` | `blackjack/` | Native HTML, CSS, and JavaScript modules. The play-money session and odds run in the browser. |
 | `/jump/` | `jump/` | Native HTML, CSS, and Canvas. `engine.js` handles movement, obstacles, collision, and scoring. `game.js` handles input and rendering. |
 
-To preview the Arcade, Spades, Blackjack, and Zombie Hop, serve the repository root and visit `http://localhost:8000/arcade/`.
+To preview the Arcade, Spades, Blackjack, and Zombie Run, serve the repository root and visit `http://localhost:8000/arcade/`.
 
 ```sh
 python3 -m http.server 8000
