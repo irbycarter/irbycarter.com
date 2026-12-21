@@ -4,12 +4,16 @@
   if (!context) return;
 
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const textElements = document.querySelectorAll('header a, main :is(h1, h2, h3, p, .job-when, .links a, .readout span), footer span');
+  const textRange = document.createRange();
+  const textPadding = 40;
   const slate = '#5c6672';
   const gold = '#c9820b';
   const meteorRate = 1.5;
   const meteorDuration = 1250 / meteorRate;
-  let width, height, stars, goldenStar, frame, meteor, nextMeteor;
+  let width, height, stars, goldenStar, frame, meteor, nextMeteor, previousTime;
   let meteorCount = 0;
+  let textPositionDirty = true;
 
   function sparklePath(x, y, size) {
     const inset = size * 0.24;
@@ -25,8 +29,32 @@
     context.closePath();
   }
 
-  function flicker(star, time) {
-    const beat = (time / star.period + star.phase) % 1;
+  function markTextPosition() {
+    textPositionDirty = true;
+  }
+
+  function updateTextProximity() {
+    const visibleText = [];
+    for (const element of textElements) {
+      const bounds = element.getBoundingClientRect();
+      if (!bounds.width || bounds.bottom < -textPadding || bounds.top > height + textPadding) continue;
+      textRange.selectNodeContents(element);
+      visibleText.push(...textRange.getClientRects());
+    }
+
+    for (const star of [...stars.filter(star => star.twinkles), goldenStar]) {
+      star.nearText = visibleText.some(rect =>
+        star.x >= rect.left - textPadding && star.x <= rect.right + textPadding &&
+        star.y >= rect.top - textPadding && star.y <= rect.bottom + textPadding,
+      );
+    }
+    textPositionDirty = false;
+  }
+
+  function flicker(star, elapsed) {
+    const period = star.period * (star.nearText ? 2.5 : 1);
+    star.phase = (star.phase + elapsed / period) % 1;
+    const beat = star.phase;
     const flash = Math.max(0, 1 - Math.abs(beat - 0.24) / 0.095);
     const echo = Math.max(0, 1 - Math.abs(beat - 0.44) / 0.075) * 0.77;
     return Math.max(flash, echo);
@@ -35,10 +63,13 @@
   function draw(time) {
     context.clearRect(0, 0, width, height);
     const animateStars = !motion.matches;
+    const elapsed = previousTime === undefined ? 0 : Math.max(0, Math.min(time - previousTime, 100));
+    previousTime = time;
+    if (animateStars && textPositionDirty) updateTextProximity();
 
     for (const star of stars) {
       const twinkling = animateStars && star.twinkles;
-      const pulse = twinkling ? flicker(star, time) : 0;
+      const pulse = twinkling ? flicker(star, elapsed) : 0;
       const { x, y } = star;
       context.fillStyle = star.color;
 
@@ -60,7 +91,7 @@
       }
       context.fill();
     }
-    const goldPulse = animateStars ? flicker(goldenStar, time) : 0;
+    const goldPulse = animateStars ? flicker(goldenStar, elapsed) : 0;
     const { x: goldX, y: goldY, size: goldSize, glow } = goldenStar;
     context.globalAlpha = animateStars ? 0.52 + 0.48 * goldPulse : 1;
     context.fillStyle = glow;
@@ -129,6 +160,7 @@
     goldenStar = { x, y, size, glow, period: 22000, phase: 0.18 };
 
     meteor = null;
+    markTextPosition();
     draw(performance.now());
   }
 
@@ -159,6 +191,7 @@
   function updateMotion() {
     cancelAnimationFrame(frame);
     meteor = null;
+    previousTime = undefined;
     draw(performance.now());
     if (!motion.matches) {
       nextMeteor = performance.now() + 1750 / meteorRate;
@@ -167,6 +200,11 @@
   }
 
   window.addEventListener('resize', resize);
+  window.addEventListener('scroll', markTextPosition, { passive: true });
+  document.addEventListener('transitionend', event => {
+    if (event.propertyName === 'transform' && event.target.classList.contains('rise')) markTextPosition();
+  });
+  document.fonts.ready.then(markTextPosition);
   motion.addEventListener('change', updateMotion);
   resize();
   updateMotion();
