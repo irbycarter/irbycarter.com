@@ -112,8 +112,8 @@
         size: sparkle ? 2.8 + Math.random() * 2.2 : 0.55 + Math.random() * 0.85,
         color: Math.random() < (sparkle ? 0.48 : 0.16) ? gold : slate,
         brightness: sparkle ? 0.42 + Math.random() * 0.22 : 0.22 + Math.random() * 0.22,
-        twinkles: Math.random() < 0.25,
-        period: 1450 + Math.random() * 1550,
+        twinkles: Math.random() < 0.125,
+        period: 14500 + Math.random() * 15500,
         phase: Math.random(),
         sparkle,
       };
