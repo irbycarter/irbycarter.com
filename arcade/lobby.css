@@ -17,11 +17,11 @@
 }
 
 .hero-inner {
-  min-height: 478px;
+  min-height: 358px;
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
   align-items: center;
-  padding-block: 24px;
+  padding-block: 18px;
 }
 
 .hero-copy { position: relative; z-index: 1; }
@@ -29,7 +29,7 @@
 .hero-copy h1 {
   margin: 0;
   color: var(--arcade-teal);
-  font: 700 clamp(3.3rem, 9.3vw, 8rem)/.94 var(--arcade-display);
+  font: 700 clamp(2.9rem, 7.2vw, 6.15rem)/.94 var(--arcade-display);
   letter-spacing: -.075em;
   text-shadow: 5px 6px #101027;
 }
@@ -38,12 +38,12 @@
   display: block;
   margin-bottom: .08em;
   color: var(--arcade-orange);
-  font-size: .65em;
+  font-size: .52em;
 }
 
 .hero-copy p {
-  max-width: 35ch;
-  margin: 23px 0 26px;
+  max-width: 39ch;
+  margin: 16px 0 18px;
   text-wrap: pretty;
 }
 
@@ -87,7 +87,7 @@
 .hero-art img {
   display: block;
   position: relative;
-  height: clamp(320px, 39vw, 430px);
+  height: clamp(240px, 31vw, 322px);
   max-width: 100%;
   width: auto;
   object-fit: contain;
@@ -288,16 +288,16 @@
 .arcade-footer a:hover { color: var(--arcade-teal); }
 
 @media (max-width: 940px) {
-  .hero-inner { min-height: 405px; }
+  .hero-inner { min-height: 304px; }
   .games { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 590px) {
-  .hero-inner { grid-template-columns: 1fr; padding-block: 32px 16px; }
-  .hero-copy h1 { font-size: clamp(3.5rem, 14.2vw, 5.2rem); }
-  .hero-copy p { margin-block: 18px 20px; }
-  .hero-art { margin-top: 8px; }
-  .hero-art img { height: clamp(220px, 57vw, 290px); }
+  .hero-inner { grid-template-columns: 1fr; padding-block: 22px 12px; }
+  .hero-copy h1 { font-size: clamp(2.6rem, 11.6vw, 4.25rem); }
+  .hero-copy p { margin-block: 12px 14px; font-size: .9375rem; }
+  .hero-art { margin-top: 6px; }
+  .hero-art img { height: clamp(155px, 42vw, 215px); }
   .art-burst { inset-inline: 6%; }
 }
 

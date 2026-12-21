@@ -6,7 +6,10 @@
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const slate = '#5c6672';
   const gold = '#c9820b';
-  let width, height, stars, frame, meteor, nextMeteor;
+  const meteorRate = 1.5;
+  const meteorDuration = 1250 / meteorRate;
+  let width, height, stars, goldenStar, frame, meteor, nextMeteor;
+  let meteorCount = 0;
 
   function sparklePath(x, y, size) {
     const inset = size * 0.24;
@@ -22,26 +25,33 @@
     context.closePath();
   }
 
+  function flicker(star, time) {
+    const beat = (time / star.period + star.phase) % 1;
+    const flash = Math.max(0, 1 - Math.abs(beat - 0.24) / 0.095);
+    const echo = Math.max(0, 1 - Math.abs(beat - 0.44) / 0.075) * 0.77;
+    return Math.max(flash, echo);
+  }
+
   function draw(time) {
     context.clearRect(0, 0, width, height);
     const animateStars = !motion.matches;
 
     for (const star of stars) {
       const twinkling = animateStars && star.twinkles;
-      const pulse = twinkling ? ((1 + Math.sin(time / star.period + star.phase)) / 2) ** 3 : 0;
+      const pulse = twinkling ? flicker(star, time) : 0;
       const { x, y } = star;
       context.fillStyle = star.color;
 
       if (pulse > 0.1) {
-        context.globalAlpha = (pulse - 0.1) * 0.55;
+        context.globalAlpha = (pulse - 0.1) * 0.75;
         context.beginPath();
-        sparklePath(x, y, 3 + 6 * pulse);
+        sparklePath(x, y, 4 + 9 * pulse);
         context.fill();
       }
 
-      const base = twinkling ? star.brightness * 0.74 : star.brightness;
-      const size = star.size * (1 + 0.55 * pulse);
-      context.globalAlpha = base + (0.96 - base) * pulse;
+      const base = twinkling ? star.brightness * 0.4 : star.brightness;
+      const size = star.size * (1 + 0.8 * pulse);
+      context.globalAlpha = base + (1 - base) * pulse;
       context.beginPath();
       if (star.sparkle) {
         sparklePath(x, y, size);
@@ -52,8 +62,16 @@
     }
     context.globalAlpha = 1;
 
+    const { x: goldX, y: goldY, size: goldSize, glow } = goldenStar;
+    context.fillStyle = glow;
+    context.fillRect(goldX - 2 * goldSize, goldY - 2 * goldSize, 4 * goldSize, 4 * goldSize);
+    context.fillStyle = gold;
+    context.beginPath();
+    sparklePath(goldX, goldY, goldSize);
+    context.fill();
+
     if (!meteor) return;
-    const progress = (time - meteor.start) / 1250;
+    const progress = (time - meteor.start) / meteorDuration;
     const x = meteor.x + meteor.dx * progress;
     const y = meteor.y + meteor.dy * progress;
     const tail = Math.min(progress, 0.19);
@@ -95,11 +113,19 @@
         color: Math.random() < (sparkle ? 0.48 : 0.16) ? gold : slate,
         brightness: sparkle ? 0.42 + Math.random() * 0.22 : 0.22 + Math.random() * 0.22,
         twinkles: Math.random() < 0.25,
-        period: 450 + Math.random() * 650,
-        phase: Math.random() * Math.PI * 2,
+        period: 1450 + Math.random() * 1550,
+        phase: Math.random(),
         sparkle,
       };
     });
+
+    const x = width * 0.89;
+    const y = height * 0.81;
+    const size = Math.min(18, width * 0.04);
+    const glow = context.createRadialGradient(x, y, 0, x, y, 2 * size);
+    glow.addColorStop(0, '#e6a62b70');
+    glow.addColorStop(1, '#e6a62b00');
+    goldenStar = { x, y, size, glow };
 
     meteor = null;
     draw(performance.now());
@@ -112,16 +138,19 @@
       return;
     }
     if (time >= nextMeteor) {
+      const direction = meteorCount % 2 === 0 ? 1 : -1;
+      const edge = 0.04 + Math.random() * 0.15;
       meteor = {
         start: time,
-        x: width * (0.06 + Math.random() * 0.27),
-        y: height * (0.07 + Math.random() * 0.36),
-        dx: width * (0.64 + Math.random() * 0.23),
-        dy: Math.min(height * 0.35, width * 0.42),
+        x: width * (direction > 0 ? edge : 1 - edge),
+        y: height * (0.14 + (meteorCount % 3) * 0.22 + Math.random() * 0.12),
+        dx: width * (0.64 + Math.random() * 0.23) * direction,
+        dy: Math.min(height * 0.24, width * 0.3) * (Math.random() * 1.5 - 0.5),
       };
-      nextMeteor = time + 5250 + Math.random() * 4000;
+      meteorCount++;
+      nextMeteor = time + (5250 + Math.random() * 4000) / meteorRate;
     }
-    if (meteor && time - meteor.start >= 1250) meteor = null;
+    if (meteor && time - meteor.start >= meteorDuration) meteor = null;
     draw(time);
     frame = requestAnimationFrame(animate);
   }
@@ -131,7 +160,7 @@
     meteor = null;
     draw(performance.now());
     if (!motion.matches) {
-      nextMeteor = performance.now() + 1750;
+      nextMeteor = performance.now() + 1750 / meteorRate;
       frame = requestAnimationFrame(animate);
     }
   }

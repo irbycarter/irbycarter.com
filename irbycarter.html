@@ -52,7 +52,7 @@
   }
   .veil{
     position:fixed;inset:0;z-index:1;pointer-events:none;
-    background:radial-gradient(120% 80% at 50% 0%,rgba(242,243,245,0) 40%,rgba(242,243,245,.85) 100%);
+    background:radial-gradient(120% 80% at 50% 0%,rgba(242,243,245,0) 40%,rgba(242,243,245,.68) 100%);
   }
 
   /* ---------- shell ---------- */
@@ -92,11 +92,10 @@
     min-height:100svh;display:flex;flex-direction:column;justify-content:center;
     padding:120px 0 80px;
   }
-  .eyebrow{
-    font-family:var(--mono);font-size:12px;letter-spacing:.18em;
-    text-transform:uppercase;color:var(--mute);margin:0 0 22px;
+  .eyebrow,.sec-intro{
+    color:var(--slate);font:600 clamp(1.05rem,2vw,1.4rem)/1.35 var(--display);
   }
-  .eyebrow b{color:var(--signal);font-weight:500;}
+  .eyebrow{margin:0 0 22px;}
   h1{
     font-family:var(--display);font-weight:800;
     font-size:clamp(3rem,10.5vw,7.4rem);
@@ -134,13 +133,11 @@
 
   /* ---------- sections ---------- */
   section{padding:96px 0;border-top:1px solid var(--line);}
-  .sec-head{margin-bottom:36px;}
+  .sec-head{margin-bottom:36px;scroll-margin-top:84px;}
   .sec-title{
     margin:0;font:700 2.15625rem/1.1 var(--display);letter-spacing:-.03em;
   }
-  .sec-intro{
-    margin:10px 0 0;color:var(--slate);font:600 clamp(1.05rem,2vw,1.4rem)/1.35 var(--display);
-  }
+  .sec-intro{margin:10px 0 0;}
   .row{display:grid;grid-template-columns:150px 1fr;gap:24px;}
   .prose{max-width:62ch;}
   .prose p{margin:0 0 18px;}
@@ -166,7 +163,7 @@
   .job div > p + p{margin-top:12px;}
   @media (max-width:760px){ .job{grid-template-columns:1fr;gap:6px;} }
 
-  /* ---------- workbench ---------- */
+  /* ---------- portfolio ---------- */
   .projects{list-style:none;margin:0;padding:0;border-top:1px solid var(--line);}
   .projects li{
     display:grid;grid-template-columns:150px minmax(0,1fr);gap:24px;
@@ -209,7 +206,7 @@
       <ul>
         <li><a href="#about">About</a></li>
         <li><a href="#work">Experience</a></li>
-        <li><a href="#workshop">Workshop</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
         <li><a href="#education">Education</a></li>
       </ul>
     </nav>
@@ -221,7 +218,7 @@
 
     <!-- HERO -->
     <section class="hero" style="border-top:none;">
-      <p class="eyebrow rise">Strategic Partnerships <b>·</b> GTM Leader</p>
+      <p class="eyebrow rise">GTM Strategy, Alliances, Partner Operations</p>
       <h1 class="rise">Alex Carter</h1>
       <p class="creed rise">
         <span>Work hard to get good at something.</span>
@@ -258,7 +255,7 @@
     <section id="work">
       <div class="sec-head rise">
         <h2 class="sec-title">Experience</h2>
-        <p class="sec-intro">Where the work happened.</p>
+        <p class="sec-intro">Operator with 12 years experience across partnerships, program delivery and business analysis roles.</p>
       </div>
 
       <div class="job rise">
@@ -310,10 +307,10 @@
       </div>
     </section>
 
-    <!-- WORKSHOP -->
-    <section id="workshop">
-      <div class="sec-head rise">
-        <h2 class="sec-title">Workbench</h2>
+    <!-- PORTFOLIO -->
+    <section id="portfolio">
+      <div class="sec-head rise" id="workshop">
+        <h2 class="sec-title">Portfolio</h2>
       </div>
       <ul class="projects rise">
         <li>
@@ -325,8 +322,8 @@
           <p>Basketball analytics you can actually query. Started as a way to learn the data stack end to end; kept going because the numbers were interesting.</p>
         </li>
         <li>
-          <h3>Film Finder</h3>
-          <p>A custom film recommendation engine that uses machine learning to suggest movies based on user preferences and viewing history.</p>
+          <h3>Nerd Cult(ure)</h3>
+          <p>A game in the works.</p>
         </li>
       </ul>
     </section>
@@ -362,7 +359,7 @@
   </div>
 </main>
 
-<script src="/starfield.js?v=3" defer></script>
+<script src="/starfield.js?v=4" defer></script>
 <script>
 /* header background on scroll */
 const hdr = document.getElementById('hdr');
